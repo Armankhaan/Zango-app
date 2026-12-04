@@ -6,7 +6,8 @@ buildscript {
     mavenCentral()
   }
   dependencies {
-    classpath('com.android.tools.build:gradle')
+    // API 36 requires Android Gradle Plugin 8.9 or later.
+    classpath('com.android.tools.build:gradle:8.9.1')
     classpath('com.facebook.react:react-native-gradle-plugin')
     classpath('org.jetbrains.kotlin:kotlin-gradle-plugin')
   }
@@ -35,3 +36,15 @@ allprojects {
 
 apply plugin: "expo-root-project"
 apply plugin: "com.facebook.react.rootproject"
+
+// Keep the existing Expo SDK while aligning its native core for 16 KB devices.
+// Configure this in the project rather than patching installed node_modules.
+subprojects { nativeProject ->
+  nativeProject.plugins.withId("com.android.library") {
+    if (nativeProject.name == "expo-modules-core") {
+      nativeProject.extensions.getByName("android").defaultConfig.externalNativeBuild.cmake.arguments.add(
+        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
+      )
+    }
+  }
+}

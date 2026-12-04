@@ -19,6 +19,20 @@
     }
   },
   "submit": {
-    "production": {}
+    "production": {},
+    "play-production": {
+      "android": {
+        "track": "production",
+        "releaseStatus": "completed",
+        "serviceAccountKeyPath": "C:/Users/dev/Downloads/helical-gist-516505-a0-2b70cce7f9b3.json"
+      }
+    },
+    "play-internal-draft": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft",
+        "serviceAccountKeyPath": "C:/Users/dev/Downloads/helical-gist-516505-a0-2b70cce7f9b3.json"
+      }
+    }
   }
 }

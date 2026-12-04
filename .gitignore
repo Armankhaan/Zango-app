@@ -39,3 +39,6 @@ app-example
 
 # Local UI verification export
 dist-web/
+
+# Downloaded store release artifacts
+release-builds/
